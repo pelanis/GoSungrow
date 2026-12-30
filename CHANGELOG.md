@@ -13,6 +13,8 @@
 - An endpoint that is denied is skipped, instead of stopping the sync.
 - A rejected login reports the reason.
 - The add-on no longer prints passwords and tokens in its log.
+- An MQTT password with special characters, such as `%` or `/`, works. It used to fail and appear in the error message.
+- `api login` no longer prints the token.
 
 
 ## [3.0.7] - 2023-05-10

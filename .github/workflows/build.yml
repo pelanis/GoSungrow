@@ -19,7 +19,7 @@ jobs:
           go-version: "1.25"
 
       - name: Test
-        run: go test ./iSolarCloud ./iSolarCloud/api
+        run: go test ./cmdHassio ./iSolarCloud ./iSolarCloud/api
 
       - name: Lint add-on script
         run: shellcheck -s bash addon/run.sh
