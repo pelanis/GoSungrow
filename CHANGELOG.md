@@ -8,7 +8,7 @@
 ### Fixes
 
 - Encrypt iSolarCloud requests. Plain requests are answered with "403 Forbidden". Ported from [triamazikamno](https://github.com/triamazikamno/GoSungrow/tree/encryption) and [eduardoarn](https://github.com/eduardoarn/GoSungrow).
-- The default appkey is now the one used by the iSolarCloud web application. Encrypted requests are rejected with the previous one.
+- The default appkey is now `WebAppKey`, which was already listed in `getMqttConfigInfoByAppkey`. Encrypted requests are rejected with the previous one.
 - `getPsDetail` is denied by iSolarCloud, so its values are read from `getPsDetailForSinglePage` and `getPsDetailWithPsType`. `total_energy_year` isn't available from either of them.
 - An endpoint that is denied is skipped, instead of stopping the sync.
 - A rejected login reports the reason.
