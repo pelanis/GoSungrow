@@ -17,6 +17,8 @@ import (
 )
 
 
+const requestTimeout = time.Minute
+
 type Web struct {
 	ServerUrl EndPointUrl
 	Body      []byte
@@ -121,41 +123,47 @@ func (w *Web) getApi(endpoint EndPoint) ([]byte, error) {
 			break
 		}
 
-		postUrl := w.ServerUrl.AppendPath(u.String()).String()
 		var j []byte
 		j, w.Error = json.Marshal(request)
 		if w.Error != nil {
 			break
 		}
 
-		w.httpResponse, w.Error = http.Post(postUrl, "application/json", bytes.NewBuffer(j))
-		if w.Error != nil {
-			break
-		}
-
-		if w.httpResponse.StatusCode == 401 {
-			w.Error = errors.New(w.httpResponse.Status)
-			break
-		}
-
-		//goland:noinspection GoUnhandledErrorResult,GoDeferInLoop
-		defer w.httpResponse.Body.Close()
-		if w.Error != nil {
-			break
-		}
-
-		if w.httpResponse.StatusCode != 200 {
-			w.Error = errors.New(fmt.Sprintf("API httpResponse is %s", w.httpResponse.Status))
-			break
-		}
-
-		w.Body, w.Error = io.ReadAll(w.httpResponse.Body)
-		if w.Error != nil {
-			break
-		}
+		w.Body, w.Error = w.fetch(u.String(), j)
 	}
 
 	return w.Body, w.Error
+}
+
+func (w *Web) post(path string, body []byte) ([]byte, error) {
+	request, key, err := newEncryptedRequest(w.ServerUrl.AppendPath(path).String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	w.client.Timeout = requestTimeout
+	w.httpResponse, err = w.client.Do(request)
+	if err != nil {
+		return nil, err
+	}
+	//goland:noinspection GoUnhandledErrorResult
+	defer w.httpResponse.Body.Close()
+
+	if w.httpResponse.StatusCode == http.StatusUnauthorized {
+		return nil, errors.New(w.httpResponse.Status)
+	}
+	if w.httpResponse.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("API httpResponse is %s (%s)", w.httpResponse.Status, path)
+	}
+
+	response, err := io.ReadAll(w.httpResponse.Body)
+	if err != nil {
+		return nil, err
+	}
+	if bytes.HasPrefix(bytes.TrimSpace(response), []byte("{")) {
+		return response, nil
+	}
+	return decryptAES(response, key)
 }
 
 func (w *Web) SetCacheDir(basedir string) error {

@@ -1,6 +1,7 @@
 package iSolarCloud
 
 import (
+	"github.com/MickMake/GoSungrow/iSolarCloud/api"
 	"github.com/MickMake/GoSungrow/iSolarCloud/AppService/findPsType"
 	"github.com/MickMake/GoSungrow/iSolarCloud/AppService/getChnnlListByPsId"
 	"github.com/MickMake/GoSungrow/iSolarCloud/AppService/getDeviceList"
@@ -501,19 +502,46 @@ func (sg *SunGrow) PsTreeMenu(psIds ...string) (PsTrees, error) {
 				getPsTreeMenu.RequestData{PsId: psId},
 				time.Hour,
 			)
+			var list []getPsTreeMenu.Ps
+			switch {
+				case !sg.IsError():
+					list = getPsTreeMenu.Assert(ep).Response.ResultData.List
+
+				case api.IsDenied(sg.Error):
+					sg.Error = nil
+					list, sg.Error = sg.psTreeFromDeviceList(psId.String())
+			}
 			if sg.IsError() {
 				break
 			}
 
-			data := getPsTreeMenu.Assert(ep)
-
 			var p PsTree
-			p.Scan(data.Response.ResultData.List, false)
+			p.Scan(list, false)
 			ret[psId.String()] = p
 		}
 	}
 
 	return ret, sg.Error
+}
+
+func (sg *SunGrow) psTreeFromDeviceList(psId string) ([]getPsTreeMenu.Ps, error) {
+	devices, err := sg.GetDeviceList(psId)
+	if err != nil {
+		return nil, err
+	}
+
+	var ret []getPsTreeMenu.Ps
+	for _, device := range devices {
+		ret = append(ret, getPsTreeMenu.Ps{
+			PsKey:      device.PsKey,
+			PsId:       device.PsId,
+			DeviceType: device.DeviceType,
+			DeviceName: device.DeviceName,
+			UUID:       device.UUID,
+		})
+	}
+
+	return ret, nil
 }
 
 const Root = "0"

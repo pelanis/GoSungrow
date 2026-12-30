@@ -1,0 +1,30 @@
+name: GoSungrow (Fork)
+description: Fetch data from iSolarCloud and push it to Home Assistant over MQTT.
+version: "3.1.0"
+slug: gosungrow
+url: https://github.com/pelanis/GoSungrow
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+panel_icon: mdi:solar-power
+services:
+  - mqtt:want
+options:
+  sungrow_host: https://gateway.isolarcloud.eu
+  sungrow_user: ""
+  sungrow_password: ""
+  mqtt_host: ""
+  mqtt_port: ""
+  mqtt_user: ""
+  mqtt_password: ""
+schema:
+  sungrow_host: url
+  sungrow_user: str
+  sungrow_password: password
+  sungrow_appkey: str?
+  mqtt_host: str?
+  mqtt_port: str?
+  mqtt_user: str?
+  mqtt_password: password?
