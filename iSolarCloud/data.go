@@ -205,11 +205,20 @@ func (sgd *SunGrowData) GetData() error {
 			break
 		}
 
+		var denied int
 		for _, endpoint := range sgd.endPoints {
 			sgd.Error = sgd.GetDataSingle(endpoint)
-			if sgd.Error != nil {
+			if sgd.Error == nil {
+				continue
+			}
+
+			denied++
+			if !api.IsDenied(sgd.Error) || denied == len(sgd.endPoints) {
 				break
 			}
+			_, _ = fmt.Fprintf(os.Stderr, "WARNING: skipping %s: %s\n", endpoint, sgd.Error)
+			sgd.Error = nil
+			sgd.sunGrow.Error = nil
 		}
 	}
 

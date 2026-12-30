@@ -1,3 +1,20 @@
+## [3.1.0] - 2026-12-30
+### Features
+
+- Home Assistant add-on is now part of this repository. Add `https://github.com/pelanis/GoSungrow` as an add-on repository to install it.
+- The add-on waits between restarts, from 1 minute up to 1 hour, so that a failing sync doesn't get the account blocked.
+
+
+### Fixes
+
+- Encrypt iSolarCloud requests. Plain requests are answered with "403 Forbidden". Ported from [triamazikamno](https://github.com/triamazikamno/GoSungrow/tree/encryption) and [eduardoarn](https://github.com/eduardoarn/GoSungrow).
+- The default appkey is now the one used by the iSolarCloud web application. Encrypted requests are rejected with the previous one.
+- `getPsDetail` is denied by iSolarCloud, so its values are read from `getPsDetailForSinglePage` and `getPsDetailWithPsType`. `total_energy_year` isn't available from either of them.
+- An endpoint that is denied is skipped, instead of stopping the sync.
+- A rejected login reports the reason.
+- The add-on no longer prints passwords and tokens in its log.
+
+
 ## [3.0.7] - 2023-05-10
 ### Features
 

@@ -1,5 +1,7 @@
 # GoSungrow - iSolarCloud API written in GoLang.
 
+This fork works with the encrypted iSolarCloud API and includes the Home Assistant add-on. To install it, add `https://github.com/pelanis/GoSungrow` as an add-on repository in Home Assistant.
+
 Note: The next major release, (v3.0.x), is here! Check out the [Latest releases here](https://github.com/MickMake/GoSungrow/releases).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/MickMake/GoSungrow.svg)](https://pkg.go.dev/github.com/MickMake/GoSungrow)
@@ -510,7 +512,7 @@ Change iSolarCloud API token.
 | --timeout       |            | GOSUNGROW_TIMEOUT       | Web timeout.                   | 0s                                 |
 | --user          | -u         | GOSUNGROW_USER          | SunGrow: api username.         | ------------------                 |
 | --password      | -p         | GOSUNGROW_PASSWORD      | SunGrow: api password.         | ---------------------------        |
-| --appkey        |            | GOSUNGROW_APPKEY        | SunGrow: api application key.  | 93D72E60331ABDCDC7B39ADC2D1F32B3   |
+| --appkey        |            | GOSUNGROW_APPKEY        | SunGrow: api application key.  | B0455FBE7AA0328DB57B59AA729F05D8   |
 |                 |            |                         |                                | *                                  |
 | --host          |            | GOSUNGROW_HOST          | SunGrow: Provider API URL.     | https://augateway.isolarcloud.com  |
 |                 |            |                         |                                | *                                  |

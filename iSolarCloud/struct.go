@@ -42,6 +42,7 @@ func NewSunGro(baseUrl string, cacheDir string) *SunGrow {
 	var p SunGrow
 
 	for range Only.Once {
+		baseUrl = strings.TrimSuffix(strings.TrimRight(strings.TrimSpace(baseUrl), "/"), "/v1")
 		p.Error = p.ApiRoot.SetUrl(baseUrl)
 		if p.Error != nil {
 			break
@@ -324,9 +325,8 @@ func (sg *SunGrow) Login(auth login.SunGrowAuth) error {
 		for range Only.Twice {
 			sg.Error = nil	// Needed for looping twice.
 			sg.Error = sg.login()
-			if sg.Error == nil {
-				// - DO NOT BREAK
-				// We want to test a simple request first.
+			if sg.Error != nil && !strings.Contains(sg.Error.Error(), "er_token_login_invalid") {
+				break
 			}
 
 			_ = sg.GetByStruct(getUserList.EndPointName, nil, DefaultCacheTimeout)
@@ -343,7 +343,7 @@ func (sg *SunGrow) Login(auth login.SunGrowAuth) error {
 			// fmt.Printf("DEBUG: AppService.getUserList - error - %s\n", sg.Error)
 		}
 
-		if sg.NeedLogin {
+		if sg.NeedLogin && sg.Error == nil {
 			sg.Error = errors.New("cannot login")
 			break
 		}

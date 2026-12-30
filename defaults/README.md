@@ -510,7 +510,7 @@ Change iSolarCloud API token.
 | --timeout       |            | GOSUNGROW_TIMEOUT       | Web timeout.                   | 0s                                 |
 | --user          | -u         | GOSUNGROW_USER          | SunGrow: api username.         | ------------------                 |
 | --password      | -p         | GOSUNGROW_PASSWORD      | SunGrow: api password.         | ---------------------------        |
-| --appkey        |            | GOSUNGROW_APPKEY        | SunGrow: api application key.  | 93D72E60331ABDCDC7B39ADC2D1F32B3   |
+| --appkey        |            | GOSUNGROW_APPKEY        | SunGrow: api application key.  | B0455FBE7AA0328DB57B59AA729F05D8   |
 |                 |            |                         |                                | *                                  |
 | --host          |            | GOSUNGROW_HOST          | SunGrow: Provider API URL.     | https://augateway.isolarcloud.com  |
 |                 |            |                         |                                | *                                  |
