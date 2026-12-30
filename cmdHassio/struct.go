@@ -141,14 +141,6 @@ func (m *Mqtt) setUrl() error {
 		}
 		u = m.Host + ":" + m.Port
 
-		if m.Username != "" {
-			u = m.Username + "@" + m.Host + ":" + m.Port
-		}
-
-		if m.Password != "" {
-			u = m.Username + ":" + m.Password + "@" + m.Host + ":" + m.Port
-		}
-
 		// if (m.ClientCert != "") && (m.ClientKey != "") && (m.ServerCert != "") {
 		// 	// load the client certificate and its associated private key, which
 		// 	// are used to authenticate the client to the server
@@ -314,9 +306,8 @@ func (m *Mqtt) createClientOptions() error {
 	for range Only.Once {
 		m.clientOptions = mqtt.NewClientOptions()
 		m.clientOptions.AddBroker(fmt.Sprintf("tcp://%s", m.url.Host))
-		m.clientOptions.SetUsername(m.url.User.Username())
-		password, _ := m.url.User.Password()
-		m.clientOptions.SetPassword(password)
+		m.clientOptions.SetUsername(m.Username)
+		m.clientOptions.SetPassword(m.Password)
 		m.clientOptions.SetClientID(m.ClientId)
 
 		m.clientOptions.WillTopic = JoinStringsForTopic(m.Prefix, LabelSensor, m.ClientId, "state")
